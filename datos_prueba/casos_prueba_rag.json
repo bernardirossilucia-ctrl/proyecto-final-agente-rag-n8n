@@ -1,0 +1,71 @@
+[
+  {
+    "id_caso": "TC-001",
+    "descripcion": "Consulta frecuente sobre SLA y actualización de documentos RAG (Happy Path)",
+    "entrada_webhook": {
+      "wa_id": "549115550101",
+      "telefono": "+549115550101",
+      "mensaje": "Hola! Tengo plan Growth B2B, ¿cuál es mi tiempo máximo de respuesta SLA y cómo actualizo los PDFs de mi bot?",
+      "timestamp": "2026-11-26T18:05:00-03:00"
+    },
+    "entrada_sheets_cliente": {
+      "cliente_id": "CLI-042",
+      "empresa": "Empresa Cliente A",
+      "plan_activo": "Growth B2B",
+      "estado_cuenta": "Al día"
+    },
+    "esperado": {
+      "valido": true,
+      "accion": "RESPONDER_FAQ",
+      "usa_rag": true,
+      "escala_humano": false,
+      "actualiza_sheets": true
+    }
+  },
+  {
+    "id_caso": "TC-002",
+    "descripcion": "Solicitud de presupuesto/cambio de alcance (Registra ticket en Google Sheets)",
+    "entrada_webhook": {
+      "wa_id": "549115550202",
+      "telefono": "+549115550202",
+      "mensaje": "Necesitamos agregar integración con sistema ERP contable para facturación automática y saber cuánto nos saldría este mes.",
+      "timestamp": "2026-11-26T18:07:00-03:00"
+    },
+    "entrada_sheets_cliente": {
+      "cliente_id": "CLI-019",
+      "empresa": "Empresa Cliente B",
+      "plan_activo": "Starter PyME",
+      "estado_cuenta": "Al día"
+    },
+    "esperado": {
+      "valido": true,
+      "accion": "CREAR_TICKET",
+      "usa_rag": true,
+      "escala_humano": false,
+      "actualiza_sheets": true
+    }
+  },
+  {
+    "id_caso": "TC-003",
+    "descripcion": "Incidente P1 / Caída productiva o dato inválido (Escalamiento HITL + Manejo de Errores)",
+    "entrada_webhook": {
+      "wa_id": "549115550303",
+      "telefono": "+549115550303",
+      "mensaje": "URGENTE: el webhook de producción está devolviendo error 502 hace 15 minutos y no entran los pedidos.",
+      "timestamp": "2026-11-26T18:10:00-03:00"
+    },
+    "entrada_sheets_cliente": {
+      "cliente_id": "CLI-007",
+      "empresa": "Empresa Cliente C",
+      "plan_activo": "Enterprise / SLA Crítico",
+      "estado_cuenta": "Al día"
+    },
+    "esperado": {
+      "valido": true,
+      "accion": "DERIVAR_HUMANO",
+      "usa_rag": true,
+      "escala_humano": true,
+      "actualiza_sheets": true
+    }
+  }
+]
